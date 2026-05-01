@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Journey Map — Optimizado (TO-BE) — Plataforma Gastronómica</title>
+<style>
+  :root {
+    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --color-background: #ffffff;
+    --color-background-secondary: #f8f9fa;
+    --color-border-tertiary: #e0e0e0;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #666666;
+    --border-radius-lg: 8px;
+    --border-radius-md: 4px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); background: var(--color-background); color: var(--color-text-primary); padding: 24px; }
+  .wrap { max-width: 1400px; margin: 0 auto; }
+
+  .header-band { background: linear-gradient(135deg, #1a3a2a 0%, #0d2b1e 100%); border-radius: var(--border-radius-lg); padding: 20px 24px; margin-bottom: 16px; }
+  .header-band h1 { font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+  .header-band .subtitle { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 10px; }
+  .header-band .badge { display: inline-block; background: #27AE60; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 20px; margin-right: 8px; }
+  .header-band .badge-metric { display: inline-block; background: rgba(255,255,255,0.15); color: #fff; font-size: 11px; font-weight: 500; padding: 3px 12px; border-radius: 20px; }
+
+  .insight { background: #E8F5E9; border-left: 4px solid #27AE60; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 12px 16px; margin-bottom: 16px; font-size: 13px; color: #1B5E20; line-height: 1.5; }
+  .insight strong { color: #155724; }
+
+  .metrics-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .metric-card { background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px 14px; text-align: center; }
+  .metric-card .value { font-size: 20px; font-weight: 700; color: #27AE60; }
+  .metric-card .label { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; }
+
+  /* Journey Grid */
+  .journey-grid { display: grid; grid-template-columns: 140px repeat(5, 1fr); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; margin-bottom: 16px; }
+  .col-label { background: var(--color-background-secondary); padding: 12px 8px; font-size: 11px; font-weight: 600; color: var(--color-text-secondary); display: flex; align-items: center; justify-content: center; text-align: center; border-right: 1px solid var(--color-border-tertiary); flex-direction: column; gap: 2px; }
+  .col-header { padding: 12px 10px 10px; text-align: center; font-size: 13px; font-weight: 700; border-right: 1px solid var(--color-border-tertiary); }
+  .col-header:last-child { border-right: none; }
+  .col-header .sub { font-size: 11px; opacity: 0.85; margin-top: 2px; font-weight: 400; }
+  .col-header .timing { display: inline-block; font-size: 10px; background: rgba(255,255,255,0.3); border-radius: 20px; padding: 2px 8px; margin-top: 5px; }
+  .col-header .critical-tag { display: inline-block; font-size: 9px; background: rgba(255,255,255,0.35); border-radius: 10px; padding: 1px 6px; margin-left: 4px; font-weight: 700; }
+
+  /* Stage colors */
+  .h1 { background: #2980B9; color: #EBF5FB; }
+  .h2 { background: #27AE60; color: #E9F7EF; }
+  .h3 { background: #C0392B; color: #FDEDEC; }
+  .h4 { background: #E67E22; color: #FEF9E7; }
+  .h5 { background: #8E44AD; color: #F5EEF8; }
+
+  .dim-label { grid-column: 1 / -1; background: #1B2631; padding: 8px 14px; font-size: 11px; font-weight: 700; color: #ECF0F1; display: flex; align-items: center; gap: 8px; border-top: 1px solid #0D1117; }
+  .dim-icon { font-size: 14px; }
+
+  .cell { padding: 10px; border-top: 1px solid var(--color-border-tertiary); border-right: 1px solid var(--color-border-tertiary); font-size: 12px; color: var(--color-text-primary); line-height: 1.5; vertical-align: top; }
+  .cell:last-child { border-right: none; }
+  .cell-label { padding: 10px 8px; border-top: 1px solid var(--color-border-tertiary); background: var(--color-background-secondary); border-right: 1px solid var(--color-border-tertiary); font-size: 10px; font-weight: 700; color: var(--color-text-secondary); display: flex; align-items: flex-start; justify-content: center; text-align: center; flex-direction: column; gap: 2px; text-transform: uppercase; letter-spacing: 0.3px; }
+
+  .tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 20px; margin: 2px 2px 2px 0; line-height: 1.4; }
+  .tag-blue { background: #EBF5FB; color: #2980B9; }
+  .tag-teal { background: #E9F7EF; color: #1E8449; }
+  .tag-red { background: #FDEDEC; color: #C0392B; }
+  .tag-orange { background: #FEF9E7; color: #CA6F1E; }
+  .tag-purple { background: #F5EEF8; color: #7D3C98; }
+  .tag-amber { background: #FDEBD0; color: #935116; }
+  .tag-gray { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+  .tag-green { background: #E9F7EF; color: #1E8449; font-weight: 600; }
+  .tag-new { background: #D4EFDF; color: #1E8449; font-weight: 700; border: 1px solid #27AE60; }
+
+  .good { color: #1E8449; font-size: 11px; margin-top: 5px; padding-left: 14px; position: relative; line-height: 1.5; }
+  .good::before { content: "✓"; position: absolute; left: 0; color: #27AE60; font-weight: bold; }
+  .improvement { background: #E8F5E9; border-radius: var(--border-radius-md); padding: 5px 8px; font-size: 11px; color: #1B5E20; margin-top: 5px; line-height: 1.5; position: relative; padding-left: 20px; }
+  .improvement::before { content: "✦"; position: absolute; left: 6px; color: #27AE60; font-size: 10px; font-weight: bold; }
+  .improvement-new { background: #D5F5E3; border: 1px solid #27AE60; border-radius: var(--border-radius-md); padding: 5px 8px; font-size: 11px; color: #1B5E20; margin-top: 5px; line-height: 1.5; position: relative; padding-left: 20px; }
+  .improvement-new::before { content: "★"; position: absolute; left: 6px; color: #27AE60; font-size: 10px; font-weight: bold; }
+
+  .mom-truth { background: #FEF9E7; border-radius: var(--border-radius-md); padding: 5px 8px; font-size: 11px; color: #633806; margin-top: 6px; line-height: 1.5; }
+  .mom-truth::before { content: "★ MdV: "; font-weight: 700; }
+  .mom-positive { background: #E8F5E9; border-radius: var(--border-radius-md); padding: 5px 8px; font-size: 11px; color: #1B5E20; margin-top: 6px; line-height: 1.5; }
+  .mom-positive::before { content: "★ MdV POSITIVO: "; font-weight: 700; color: #27AE60; }
+
+  .kpi-badge { display: inline-block; font-size: 10px; font-weight: 500; background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 3px 7px; margin: 2px 2px 0 0; }
+  .kpi-good { background: #E8F5E9; border-color: #27AE60; color: #1B5E20; font-weight: 600; }
+  .kpi-north-star { background: #27AE60; border-color: #1E8449; color: #fff; font-weight: 700; font-size: 11px; }
+
+  .trigger-item { font-size: 11px; color: #1a1a1a; margin-top: 4px; padding: 4px 8px; background: #F0F0F0; border-radius: var(--border-radius-md); border-left: 3px solid #2980B9; }
+  .trigger-item.green { border-left-color: #27AE60; background: #F0FFF4; }
+  .trigger-item.orange { border-left-color: #E67E22; background: #FFFBF0; }
+  .trigger-item.red { border-left-color: #C0392B; background: #FFF8F8; }
+
+  .note { font-size: 10px; color: #888; font-style: italic; margin-top: 3px; }
+
+  /* Legend */
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 11px; color: var(--color-text-secondary); align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header-band">
+    <h1>Customer Journey Map — Versión Optimizada (TO-BE)</h1>
+    <div class="subtitle">Plataforma de Servicios Gastronómicos · Argentina · Inteligencia Aumentada: IA + Criterio Estratégico · Foco: Maximizar Entregabilidad</div>
+    <span class="badge">✓ VERSIÓN FINAL OPTIMIZADA</span>
+    <span class="badge-metric">🎯 North Star: Entregabilidad ≥ 92%</span>
+    <span class="badge-metric">⬆ Reducción de visitas fallidas: –60%</span>
+  </div>
+
+  <div class="metrics-bar">
+    <div class="metric-card">
+      <div class="value">≥ 92%</div>
+      <div class="label">Entregabilidad<br>(KPI North Star)</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">–60%</div>
+      <div class="label">Reducción visitas<br>fallidas</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">+20%</div>
+      <div class="label">Contactabilidad<br>usuario en última milla</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">+15 pts</div>
+      <div class="label">Incremento NPS<br>post-entrega</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Insight estratégico:</strong> El journey optimizado actúa en la causa raíz de las entregas fallidas: la validación inteligente de direcciones en el checkout y la comunicación proactiva en la última milla. La IA no reemplaza al factor humano, sino que elimina los silencios operativos que hoy generan fricciones evitables. La reducción de visitas fallidas es, en definitiva, una ventaja competitiva sostenible medible en costos logísticos, NPS y tasa de recompra.
+  </div>
+
+  <div class="journey-grid">
+
+    <!-- HEADERS -->
+    <div class="col-label" style="border-right:1px solid var(--color-border-tertiary);">DIMENSIÓN</div>
+    <div class="col-header h1">Awareness<div class="sub">Adquisición eficiente</div><div class="timing">Antes de instalar</div></div>
+    <div class="col-header h2">Consideración<div class="sub">Reducción incertidumbre</div><div class="timing">Día 0</div></div>
+    <div class="col-header h3">Conversión<div class="sub">Validación crítica <span class="critical-tag">★ clave</span></div><div class="timing">Día 1</div></div>
+    <div class="col-header h4">Entrega<div class="sub">Máx. entregabilidad <span class="critical-tag">★ CLAVE</span></div><div class="timing">Mismo día</div></div>
+    <div class="col-header h5">Post-compra<div class="sub">Retención & mejora</div><div class="timing">Días 1–7</div></div>
+
+    <!-- OBJETIVO DEL USUARIO -->
+    <div class="dim-label"><span class="dim-icon">🎯</span> Objetivo del usuario</div>
+    <div class="cell-label">🎯<br>Objetivo</div>
+    <div class="cell">Conocer la plataforma y descubrir que puede pedir comida de forma rápida y con entrega garantizada. <div class="improvement">Mensaje central: confiabilidad de entrega desde el primer contacto.</div></div>
+    <div class="cell">Evaluar restaurantes con ETA visible y confiable, con certeza de que la entrega llegará en tiempo y forma. <div class="improvement">ETA visible en ficha de restaurante elimina la principal barrera de conversión.</div></div>
+    <div class="cell">Completar el pedido rápido y seguro, con certeza de que su dirección fue validada y la entrega será exitosa. <div class="improvement-new">Por primera vez: sabe que su dirección es correcta antes de confirmar.</div></div>
+    <div class="cell"><strong>Saber exactamente cuándo llega su pedido, en todo momento, sin tener que llamar ni preguntar.</strong><div class="improvement-new">Sistema proactivo: la marca se anticipa al usuario en cada hito logístico.</div></div>
+    <div class="cell">Evaluar la experiencia completa. Decidir si vuelve a usar la app. Recomendar la plataforma si la experiencia fue positiva. <div class="improvement">Incentivos condicionados a entrega exitosa construyen lealtad real.</div></div>
+
+    <!-- INTERACCIÓN DEL CLIENTE -->
+    <div class="dim-label"><span class="dim-icon">👤</span> Interacción del cliente</div>
+    <div class="cell-label">👤<br>Interacción</div>
+    <div class="cell">Ve un anuncio personalizado por zona de entrega en Instagram. Busca "delivery rápido cerca" en Google. Instala la app con mensaje de entregabilidad como diferencial.</div>
+    <div class="cell">Navega home personalizada con restaurantes rankeados por probabilidad de entrega exitosa en su zona. Ve ETA visible en cada ficha. Agrega al carrito con confianza.</div>
+    <div class="cell">Ingresa dirección con autocompletado GPS y validación IA en tiempo real. Recibe confirmación visual en mapa. Acepta referencias sugeridas. Confirma el pedido con certeza de entregabilidad.</div>
+    <div class="cell">Recibe notificaciones push en cada hito logístico. Sigue el tracking en tiempo real en página propia de la plataforma. Si tiene dudas, usa el bot IA o contacta al repartidor. Recibe el pedido sin sorpresas.</div>
+    <div class="cell">Recibe el pedido. Lee la encuesta NPS (disparada 30 min post-entrega). Recibe oferta personalizada condicionada a entrega exitosa. Considera volver a pedir.</div>
+
+    <!-- CANALES -->
+    <div class="dim-label"><span class="dim-icon">📡</span> Canales</div>
+    <div class="cell-label">📡<br>Canales</div>
+    <div class="cell">
+      <span class="tag tag-blue">Instagram</span><span class="tag tag-blue">TikTok</span><span class="tag tag-blue">Google Ads</span><span class="tag tag-blue">App Store</span><span class="tag tag-blue">Meta Ads</span>
+      <div class="improvement">Segmentación por zona de entregabilidad histórica.</div>
+    </div>
+    <div class="cell">
+      <span class="tag tag-teal">App móvil</span><span class="tag tag-teal">Home IA</span><span class="tag tag-teal">Buscador predictivo</span><span class="tag tag-new">ETA en ficha ★</span>
+      <div class="improvement">Ranking dinámico por entregabilidad por zona.</div>
+    </div>
+    <div class="cell">
+      <span class="tag tag-red">Checkout app</span><span class="tag tag-red">Email confirmación</span><span class="tag tag-new">Validación dirección IA ★</span><span class="tag tag-new">WhatsApp inicio ★</span>
+    </div>
+    <div class="cell">
+      <span class="tag tag-orange">Push proactivo</span><span class="tag tag-new">Tracking propio ★</span><span class="tag tag-new">WhatsApp proactivo ★</span><span class="tag tag-new">Bot IA 24/7 ★</span><span class="tag tag-gray">Call center (residual)</span>
+    </div>
+    <div class="cell">
+      <span class="tag tag-purple">Email personalizado</span><span class="tag tag-purple">App móvil</span><span class="tag tag-purple">WhatsApp</span><span class="tag tag-new">NPS automatizado ★</span>
+    </div>
+
+    <!-- MENSAJE CLAVE -->
+    <div class="dim-label"><span class="dim-icon">💬</span> Mensaje clave (optimizado)</div>
+    <div class="cell-label">💬<br>Mensaje<br>clave</div>
+    <div class="cell">"Pedí rápido. Entrega garantizada. Seguimiento en tiempo real." <div class="note">Diferencial explícito de entregabilidad desde el primer impacto.</div></div>
+    <div class="cell">"Entrega estimada: 25–35 min. Tu zona tiene alta tasa de entrega exitosa." <div class="note">ETA visible en ficha elimina incertidumbre de conversión.</div></div>
+    <div class="cell">"¡Dirección confirmada! Tu pedido fue enviado a la dirección correcta. Te avisamos en cada paso." <div class="note">Confirmación de validación: cierra el gap crítico del checkout.</div></div>
+    <div class="cell">"Tu pedido está en camino. ETA: 12 min. Seguilo en tiempo real." → "El repartidor está a 2 cuadras." → "¡Llegó tu pedido!" <div class="note">Cadena proactiva en cada hito: elimina la necesidad de llamar.</div></div>
+    <div class="cell">"¿Cómo fue tu entrega? Tu opinión mejora el servicio." → (si exitosa) "¡Gracias! Acá tenés un descuento para tu próximo pedido." <div class="note">Incentivo condicionado a entrega exitosa.</div></div>
+
+    <!-- AUTOMATIZACIONES -->
+    <div class="dim-label"><span class="dim-icon">⚡</span> Automatizaciones &amp; Triggers</div>
+    <div class="cell-label">⚡<br>Automati-<br>zaciones</div>
+    <div class="cell">
+      <div class="trigger-item">📍 Segmentación por zona de entregabilidad histórica → lookalike de usuarios con alta tasa de entrega exitosa.</div>
+      <div class="trigger-item">🎯 Creatividades dinámicas según zona: "En tu barrio entregamos en 30 min."</div>
+      <div class="trigger-item">📱 Retargeting sin conversión → push con ETA estimado para zona del usuario.</div>
+    </div>
+    <div class="cell">
+      <div class="trigger-item green">🏪 Ranking dinámico de restaurantes: probabilidad de entrega exitosa por zona/horario/demanda.</div>
+      <div class="trigger-item green">⏱ ETA visible desde la ficha: integrado en tiempo real con stock del restaurante y disponibilidad de repartidores.</div>
+      <div class="trigger-item">🔔 Email carrito abandonado: a los 20 min con ETA actualizado.</div>
+    </div>
+    <div class="cell">
+      <div class="trigger-item red">📍 Validación automática de dirección con IA + APIs de geolocalización → sugerencia de corrección en tiempo real.</div>
+      <div class="trigger-item red">⚠ Alerta de riesgo de entrega: si la dirección tiene baja precisión → campo de referencias obligatorio.</div>
+      <div class="trigger-item red">✓ Pre-check de entregabilidad → score de riesgo antes de confirmar el pedido.</div>
+      <div class="trigger-item">💳 Pago one-click para usuarios recurrentes con dirección guardada y validada.</div>
+    </div>
+    <div class="cell">
+      <div class="trigger-item orange">📦 Push: "Pedido confirmado → en preparación → en camino → llega en X min → entregado."</div>
+      <div class="trigger-item orange">🗺 ETA dinámico ajustado en tiempo real: tráfico + preparación + ruta.</div>
+      <div class="trigger-item orange">📞 Fallback escalonado: push → (2 min sin respuesta) llamada automática → reintento inteligente.</div>
+      <div class="trigger-item orange">⚠ Alerta proactiva de demora: si ETA supera el prometido → notificación automática antes de que el usuario pregunte.</div>
+      <div class="trigger-item green">🤖 Bot IA WhatsApp/chat: responde consultas de estado en tiempo real. Integrado a API logística y sistema de órdenes.</div>
+    </div>
+    <div class="cell">
+      <div class="trigger-item">📊 NPS disparado 30 min post-entrega confirmada: mayor tasa de respuesta.</div>
+      <div class="trigger-item green">🎁 Incentivo condicionado: descuento solo si entrega exitosa → no recompensa malas experiencias.</div>
+      <div class="trigger-item green">📬 Email recompra segmentado por tipo de cocina preferida + horario habitual de pedido.</div>
+      <div class="trigger-item">🔄 Reactivación automatizada a los 7 días sin pedido: oferta personalizada por historial.</div>
+    </div>
+
+    <!-- PAIN POINTS Y MOMENTOS DE VERDAD -->
+    <div class="dim-label"><span class="dim-icon">🔥</span> Mejoras aplicadas &amp; Momentos de Verdad</div>
+    <div class="cell-label">★<br>Mejoras &amp;<br>MdV</div>
+    <div class="cell">
+      <div class="good">Segmentación predictiva por zona de entregabilidad → usuarios con mayor probabilidad de completar pedidos exitosos.</div>
+      <div class="good">Diferencial explícito de confiabilidad en el primer impacto publicitario.</div>
+      <div class="mom-truth">Primer contacto: promesa de entregabilidad como diferencial de marca.</div>
+    </div>
+    <div class="cell">
+      <div class="good">ETA visible elimina la principal fuente de incertidumbre antes de la compra.</div>
+      <div class="good">Ranking por entregabilidad en vez de solo popularidad: criterio de selección operativa.</div>
+      <div class="mom-positive">Evaluación con ETA claro: el cliente convierte con confianza.</div>
+    </div>
+    <div class="cell">
+      <div class="good">Validación de dirección en tiempo real: elimina la causa raíz del 60–70% de entregas fallidas.</div>
+      <div class="good">Pre-check de entregabilidad: el sistema actúa antes del error, no después.</div>
+      <div class="good">Referencias de entrega: campo obligatorio activado cuando se detecta riesgo.</div>
+      <div class="mom-positive">Checkout validado: la dirección correcta es el primer paso de la entrega exitosa.</div>
+    </div>
+    <div class="cell">
+      <div class="good">Comunicación proactiva en cada hito: el usuario nunca tiene que buscar información.</div>
+      <div class="good">Sistema fallback automatizado: aumenta contactabilidad del 60% al 80%.</div>
+      <div class="good">Alerta proactiva de demora: interviene antes de que la frustración escale.</div>
+      <div class="good">Bot IA WhatsApp: resuelve el 70–80% de consultas WISMO sin agente humano.</div>
+      <div class="mom-positive">Última milla: de fuente de ansiedad a momento de refuerzo de confianza.</div>
+    </div>
+    <div class="cell">
+      <div class="good">NPS post-entrega: mayor tasa de respuesta por experiencia previa positiva.</div>
+      <div class="good">Incentivos condicionados: solo refuerzan experiencias exitosas.</div>
+      <div class="good">Recuperación proactiva: si la entrega fue compleja, la marca actúa antes de que el usuario abandone.</div>
+      <div class="mom-positive">Post-entrega: ventana de 48 hs para consolidar lealtad duradera.</div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="dim-label"><span class="dim-icon">📊</span> KPIs de éxito (TO-BE — objetivos)</div>
+    <div class="cell-label">📊<br>KPIs<br>(TO-BE)</div>
+    <div class="cell">
+      <span class="kpi-badge kpi-good">CTR ads: ≥ 4%</span>
+      <span class="kpi-badge kpi-good">CPI: –15%</span>
+      <div class="note">Segmentación por zona mejora eficiencia publicitaria.</div>
+    </div>
+    <div class="cell">
+      <span class="kpi-badge kpi-good">Add-to-cart: +20%</span>
+      <span class="kpi-badge kpi-good">CTR ETA simulador</span>
+      <span class="kpi-badge kpi-good">Tiempo decisión: –20%</span>
+    </div>
+    <div class="cell">
+      <span class="kpi-badge kpi-good">Conv. rate: +5–10%</span>
+      <span class="kpi-badge kpi-good">Error dirección: &lt; 5%</span>
+      <span class="kpi-badge kpi-good">Abandono checkout: &lt; 25%</span>
+    </div>
+    <div class="cell">
+      <span class="kpi-badge kpi-north-star">🎯 Entregabilidad: ≥ 92%</span>
+      <span class="kpi-badge kpi-good">Visitas fallidas: &lt; 8%</span>
+      <span class="kpi-badge kpi-good">Contactabilidad: ≥ 80%</span>
+      <span class="kpi-badge kpi-good">WISMO calls: –60%</span>
+      <span class="kpi-badge kpi-good">ETA precisión: ±5 min</span>
+    </div>
+    <div class="cell">
+      <span class="kpi-badge kpi-good">NPS: +15 pts</span>
+      <span class="kpi-badge kpi-good">Repeat rate: ≥ 45%</span>
+      <span class="kpi-badge kpi-good">LTV: +20%</span>
+      <span class="kpi-badge kpi-good">Resp. NPS: ≥ 40%</span>
+    </div>
+
+  </div><!-- end journey-grid -->
+
+  <div class="legend">
+    <strong>Referencias:</strong>
+    <span class="legend-item"><span class="legend-dot" style="background:#D4EFDF;border:1px solid #27AE60;"></span> Mejora nueva implementada (★)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#E8F5E9;border:1px solid #27AE60;"></span> Mejora aplicada (✦)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#E8F5E9;border:1px solid #27AE60;"></span> Momento de Verdad positivo</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#27AE60;"></span> KPI North Star</span>
+    <span class="legend-item" style="font-style:italic;color:#888">TP Final Grupal · Plataforma Gastronómica · UBA FCE Posgrado 2026</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagrama del Journey Map — Plataforma Gastronómica</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f9f9f9;
+  padding: 32px 24px;
+  color: #222;
+}
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 32px 40px 40px;
+}
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 28px;
+}
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* STAGE NODES */
+.stage {
+  border-radius: 8px;
+  padding: 10px 22px;
+  text-align: center;
+  width: 260px;
+}
+.stage .s-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.stage .s-sub   { font-size: 10.5px; font-weight: 400; opacity: 0.88; }
+.s-aw  { background: #c8d8f0; border: 1.5px solid #7fa8d8; color: #1a3a6e; }
+.s-co  { background: #c5e8d5; border: 1.5px solid #6bbf92; color: #0d5c30; }
+.s-cv  { background: #dfd0ea; border: 1.5px solid #9e72c0; color: #3d1c6e; }
+.s-en  { background: #f5cfc8; border: 2.5px solid #d05a50; color: #7a1c10; }
+.s-fi  { background: #e8dcf0; border: 1.5px solid #a87bc8; color: #3d1060; }
+/* ARROW */
+.arr {
+  width: 2px;
+  background: #aaa;
+  margin: 0 auto;
+  position: relative;
+  flex-shrink: 0;
+}
+.arr::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #aaa;
+}
+.a18 { height: 18px; }
+.a24 { height: 24px; }
+.a30 { height: 30px; }
+/* TRANSIT BAND */
+.transit {
+  background: #eaf3ea;
+  border: 1px solid #90c090;
+  border-radius: 5px;
+  padding: 4px 16px;
+  font-size: 10.5px;
+  color: #2c5c2c;
+  text-align: center;
+  width: 68%;
+}
+/* 3-COL GRID */
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; width: 100%; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+/* BOXES */
+.box {
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.bt { font-size: 10.5px; font-weight: 700; display: block; margin-bottom: 3px; }
+.b-aw   { background: #dce8f8; border: 1px solid #8fb4e0; color: #1a3a6e; }
+.b-co   { background: #d8f0e4; border: 1px solid #70bf90; color: #0d5c30; }
+.b-cog  { background: #d0f0e0; border: 2px solid #3aad6a; color: #0d5c30; }
+.b-cv   { background: #ede0f5; border: 1px solid #b080d0; color: #3d1060; }
+.b-or   { background: #fdecd8; border: 1px solid #e0a060; color: #6a3000; }
+.b-red  { background: #fde8e6; border: 1px solid #e08070; color: #7a1c10; }
+.b-redc { background: #fde8e6; border: 2px solid #d05a50; color: #7a1c10; }
+.b-fi   { background: #ede0f5; border: 1px solid #b080d0; color: #3d1060; }
+.b-fis  { background: #d8e8f8; border: 2px solid #5090c8; color: #1a3a6e; }
+.b-gray { background: #f0f0f0; border: 1px solid #c0c0c0; color: #444; }
+/* WIDE BLOCKS */
+.wide-kpi {
+  background: #fdf0e8;
+  border: 1.5px solid #e09050;
+  border-radius: 8px;
+  padding: 10px 16px;
+  width: 100%;
+  text-align: center;
+}
+.wide-kpi .wk-t { font-size: 11px; font-weight: 700; color: #6a3000; margin-bottom: 4px; }
+.wide-kpi .wk-b { font-size: 10px; color: #6a3000; line-height: 1.7; }
+.wide-mdv {
+  background: #fff8ec;
+  border: 1.5px solid #e0b050;
+  border-radius: 8px;
+  padding: 10px 16px;
+  width: 100%;
+  text-align: center;
+}
+.wide-mdv .wm-t { font-size: 11.5px; font-weight: 700; color: #7a4800; margin-bottom: 3px; }
+.wide-mdv .wm-b { font-size: 10.5px; color: #7a4800; }
+/* RETURN DASHED */
+.return-line {
+  width: 100%;
+  border-top: 2px dashed #bbb;
+  position: relative;
+  margin: 8px 0 4px;
+}
+.return-line::after {
+  content: '⟳ Loop de recompra';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 0 8px;
+  font-size: 10px;
+  color: #999;
+  white-space: nowrap;
+}
+/* CLIENT BOX */
+.client-box {
+  background: #f0f0f0;
+  border: 2px dashed #aaa;
+  border-radius: 8px;
+  padding: 9px 22px;
+  text-align: center;
+  width: 230px;
+}
+.client-box .cb-t { font-size: 11.5px; font-weight: 600; color: #555; }
+.client-box .cb-s { font-size: 10px; color: #888; margin-top: 2px; }
+/* LEGEND */
+.legend {
+  margin-top: 20px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 14px;
+  font-size: 10px;
+  color: #666;
+}
+.li { display: flex; align-items: center; gap: 5px; }
+.ld { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+/* spacers */
+.sp  { height: 7px; }
+.sp2 { height: 4px; }
+.sp3 { height: 10px; }
+</style>
+</head>
+<body>
+<div class="page">
+<h2>4.2. Diagrama del Journey Map</h2>
+<div class="flow">
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 1. AWARENESS -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="stage s-aw">
+    <div class="s-title">1. Awareness</div>
+    <div class="s-sub">Descubrimiento · Antes de instalar</div>
+  </div>
+  <div class="sp"></div>
+  <div class="g3">
+    <div class="box b-aw"><span class="bt">Canales</span>Instagram · TikTok · Ads · Google Search · App Store · Meta Ads</div>
+    <div class="box b-aw"><span class="bt">Objetivo</span>Conocer la plataforma y descubrir la propuesta de entrega rápida y confiable</div>
+    <div class="box b-aw"><span class="bt">KPIs</span>CTR · CPM · CPI · Engagement rate · Tasa instalación a primer pedido</div>
+  </div>
+  <div class="sp2"></div>
+  <div class="transit">Visita la app / navega restaurantes</div>
+  <div class="arr a24"></div>
+  <div class="sp2"></div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 2. CONSIDERACIÓN -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="stage s-co">
+    <div class="s-title">2. Consideración</div>
+    <div class="s-sub">Evaluación · Día 0</div>
+  </div>
+  <div class="sp"></div>
+  <div class="g3">
+    <div class="box b-co"><span class="bt">Canales</span>App móvil · Home IA · Buscador predictivo · Locales físicos</div>
+    <div class="box b-cog"><span class="bt">★ ETA visible en ficha</span>Elimina la duda principal que frena la conversión. Ranking dinámico por entregabilidad</div>
+    <div class="box b-red"><span class="bt">Pain point (AS-IS)</span>Sin ETA visible · Exceso de opciones sin criterio logístico · KPI: add-to-cart, tiempo decisión</div>
+  </div>
+  <div class="sp2"></div>
+  <div class="transit">Agrega al carrito → checkout</div>
+  <div class="arr a24"></div>
+  <div class="sp2"></div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 3. CONVERSIÓN -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="stage s-cv">
+    <div class="s-title">3. Conversión</div>
+    <div class="s-sub">Compra · Día 1</div>
+  </div>
+  <div class="sp"></div>
+  <div class="g3">
+    <div class="box b-cv"><span class="bt">Automatizaciones</span>Email confirmación · WA "pedido en preparación" · ★ Validación dirección IA en tiempo real</div>
+    <div class="box b-cv"><span class="bt">Mensaje clave</span>"¡Dirección confirmada! Tu pedido está en camino. Te avisamos en cada paso."</div>
+    <div class="box b-cv"><span class="bt">KPIs</span>Tasa conversión · AOV · % error dirección · Abandono checkout · Apertura WA inicio</div>
+  </div>
+  <div class="sp2"></div>
+  <div class="transit">Pago confirmado → flujo post-compra activado</div>
+  <div class="arr a30"></div>
+  <div class="sp2"></div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 4. ENTREGA — CRÍTICO -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="stage s-en" style="width:300px">
+    <div class="s-title">4. Entrega ⚡ Etapa crítica</div>
+    <div class="s-sub">Preparación · Despacho · Última milla · Mismo día</div>
+    <div class="s-sub" style="font-weight:700;margin-top:2px">★ Etapa prioritaria de optimización</div>
+  </div>
+  <div class="sp"></div>
+
+  <!-- sub-etapas -->
+  <div class="g3">
+    <div class="box b-or"><span class="bt">Preparación</span>WA/Push: "pedido listo, ya sale" [Hs 0–1]</div>
+    <div class="box b-or"><span class="bt">Despacho</span>WA/Push + link tracking propio branded [Hs 1–2]</div>
+    <div class="box b-or"><span class="bt">Última milla</span>WA: "llega hoy entre X y Y hs" + ETA en tiempo real [Hs 2–3]</div>
+  </div>
+  <div class="sp"></div>
+
+  <!-- dolores / mejoras / bot -->
+  <div class="g3">
+    <div class="box b-redc"><span class="bt">Dolores AS-IS</span>Tracking externo mala UX · Sin ETA preciso · 15–20% visitas fallidas · Call center saturado · 100% reactivo</div>
+    <div class="box b-co"><span class="bt">Mejoras aplicadas</span>Tracking propio (branded) · Cadena 4 mensajes proactivos · Alerta de demora antes de que el cliente pregunte</div>
+    <div class="box b-cog"><span class="bt">★ Bot IA WhatsApp 24/7</span>Resuelve 70–80% WISMO · API courier + CRM · Escala a humano con contexto · Disponible 24 hs</div>
+  </div>
+  <div class="sp"></div>
+
+  <div class="wide-kpi">
+    <div class="wk-t">KPIs clave post-entrega</div>
+    <div class="wk-b">
+      Entregabilidad (obj. ≥92%) · Visitas fallidas (&lt;8%) · Contactabilidad ≥80% · WISMO calls –60%<br>
+      CTR tracking propio · FCR · CSAT · Costo por contacto · Tiempo promedio espera call center · % consultas sin escalado
+    </div>
+  </div>
+  <div class="sp"></div>
+
+  <div class="wide-mdv">
+    <div class="wm-t">★ Momento de verdad</div>
+    <div class="wm-b">Despacho + última milla = refuerzo de confianza, no de ansiedad. Define si el cliente vuelve a pedir.</div>
+  </div>
+  <div class="sp2"></div>
+  <div class="transit" style="background:#e8f5e8;border-color:#60c080;color:#1a5c1a">✓ Entrega completada</div>
+  <div class="arr a30"></div>
+  <div class="sp2"></div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 5. FIDELIZACIÓN -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="stage s-fi">
+    <div class="s-title">5. Fidelización</div>
+    <div class="s-sub">Post-entrega · Recompra · Días 1–7</div>
+  </div>
+  <div class="sp"></div>
+  <div class="g3">
+    <div class="box b-fi"><span class="bt">Encuesta NPS</span>Trigger 30 min post-entrega · Mayor respuesta por experiencia previa positiva</div>
+    <div class="box b-fi"><span class="bt">Email recompra</span>Segmentado por tipo de cocina + horario habitual de pedido</div>
+    <div class="box b-cog"><span class="bt">★ Incentivo condicionado</span>Descuento solo si entrega exitosa · No recompensa malas experiencias</div>
+  </div>
+  <div class="sp"></div>
+  <div class="g3">
+    <div class="box b-fi" style="text-align:center"><span class="bt">NPS</span>+15 pts objetivo · Tasa respuesta ≥40%</div>
+    <div class="box b-fi" style="text-align:center"><span class="bt">Recompra / LTV</span>Tasa recompra ≥45% · LTV +20%</div>
+    <div class="box b-fi" style="text-align:center"><span class="bt">Engagement</span>Apertura email recompra · Variación NPS TO-BE vs. AS-IS</div>
+  </div>
+  <div class="sp3"></div>
+
+  <!-- LOOP -->
+  <div class="return-line"></div>
+  <div class="sp3"></div>
+
+  <div class="client-box">
+    <div class="cb-t">⟳ Cliente fidelizado</div>
+    <div class="cb-s">Vuelve a Awareness / Consideración</div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="li"><span class="ld" style="background:#c8d8f0;border:1px solid #7fa8d8"></span>Etapa Awareness</div>
+    <div class="li"><span class="ld" style="background:#c5e8d5;border:1px solid #6bbf92"></span>Etapa Consideración</div>
+    <div class="li"><span class="ld" style="background:#dfd0ea;border:1px solid #9e72c0"></span>Etapa Conversión</div>
+    <div class="li"><span class="ld" style="background:#f5cfc8;border:2px solid #d05a50"></span>Etapa Entrega ★ crítica</div>
+    <div class="li"><span class="ld" style="background:#e8dcf0;border:1px solid #a87bc8"></span>Etapa Fidelización</div>
+    <div class="li"><span class="ld" style="background:#d0f0e0;border:2px solid #3aad6a"></span>Mejora nueva implementada (★)</div>
+    <div class="li"><span class="ld" style="background:#fde8e6;border:2px solid #d05a50"></span>Dolor crítico AS-IS</div>
+    <div class="li"><span style="font-style:italic;color:#aaa">TP Final · Plataforma Gastronómica · UBA FCE 2026</span></div>
+  </div>
+
+</div><!-- end flow -->
+</div><!-- end page -->
+</body>
+</html>
